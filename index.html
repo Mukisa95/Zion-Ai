@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduScribe AI</title>
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <style>
+        /* CSS Custom Properties for Theming */
+        :root.light {
+            --color-primary: #ffffff;
+            --color-secondary: #f3f4f6;
+            --color-text-primary: #111827;
+            --color-text-secondary: #6b7280;
+            --color-border-color: #e5e7eb;
+            --color-accent: #3b82f6;
+            --color-highlight: #10b981;
+            --color-danger: #ef4444;
+        }
+        :root.dark {
+            --color-primary: #111827;
+            --color-secondary: #1f2937;
+            --color-text-primary: #f9fafb;
+            --color-text-secondary: #9ca3af;
+            --color-border-color: #374151;
+            --color-accent: #60a5fa;
+            --color-highlight: #34d399;
+            --color-danger: #f87171;
+        }
+        :root.black {
+            --color-primary: #000000;
+            --color-secondary: #171717;
+            --color-text-primary: #f9fafb;
+            --color-text-secondary: #a3a3a3;
+            --color-border-color: #262626;
+            --color-accent: #60a5fa;
+            --color-highlight: #34d399;
+            --color-danger: #f87171;
+        }
+        /* Tailwind CSS Theming Configuration */
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: 'var(--color-primary)',
+                        secondary: 'var(--color-secondary)',
+                        'text-primary': 'var(--color-text-primary)',
+                        'text-secondary': 'var(--color-text-secondary)',
+                        'border-color': 'var(--color-border-color)',
+                        accent: 'var(--color-accent)',
+                        highlight: 'var(--color-highlight)',
+                        danger: 'var(--color-danger)',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    keyframes: {
+                       'fade-out-up': {
+                           'from': { opacity: '1', transform: 'translateY(0)' },
+                           'to': { opacity: '0', transform: 'translateY(-10px)' },
+                       },
+                       'highlight-fade': {
+                           'from': { backgroundColor: 'rgba(254, 240, 138, 0.7)' },
+                           'to': { backgroundColor: 'transparent' },
+                       },
+                       'fade-in': {
+                           'from': { opacity: '0', transform: 'translateY(10px) scale(0.98)' },
+                           'to': { opacity: '1', transform: 'translateY(0) scale(1)' },
+                       }
+                    },
+                    animation: {
+                       'fade-out-up': 'fade-out-up 0.4s ease-out forwards',
+                       'highlight-fade': 'highlight-fade 0.3s ease-out forwards',
+                       'fade-in-fast': 'fade-in 0.2s ease-out forwards',
+                    }
+                },
+            },
+        };
+
+        /* FOUC Prevention Script */
+        try {
+            const theme = localStorage.getItem('theme') || 'device';
+            const isDark = theme === 'dark' || theme === 'black' || (theme === 'device' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            if (theme === 'black') document.documentElement.classList.add('black');
+            else if (isDark) document.documentElement.classList.add('dark');
+            else document.documentElement.classList.add('light');
+        } catch (e) {}
+    </style>
+    <link rel="preconnect" href="https://rsms.me/">
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+    
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://aistudiocdn.com/react@^19.2.0",
+        "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+        "react/": "https://aistudiocdn.com/react@^19.2.0/",
+        "@google/genai": "https://aistudiocdn.com/@google/genai@^1.29.0",
+        "marked": "https://aistudiocdn.com/marked@^16.4.1",
+        "html-to-docx": "https://aistudiocdn.com/html-to-docx@^1.8.0",
+        "mammoth": "https://aistudiocdn.com/mammoth@^1.8.0"
+      }
+    }
+    </script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-primary">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>

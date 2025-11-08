@@ -1,0 +1,5 @@
+{
+  "name": "EduScribe AI",
+  "description": "An educational application to transcribe documents from images, create marking guides, answer questions, and generate notes on specific topics using AI.",
+  "requestFramePermissions": []
+}
